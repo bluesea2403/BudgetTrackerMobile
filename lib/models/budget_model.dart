@@ -4,11 +4,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 class BudgetModel {
   final String id;        // ID của tài liệu trên Firestore
-  final String category;  // Danh mục (Vd: "Ăn uống")
-  final double limitAmount; // Hạn mức (Vd: 1000000)
+  final String category;  // Danh mục
+  final double limitAmount; // Hạn mức
   
-  // (Chúng ta có thể thêm 'tháng', 'năm' sau, giờ hãy làm đơn giản)
-
   BudgetModel({
     required this.id,
     required this.category,

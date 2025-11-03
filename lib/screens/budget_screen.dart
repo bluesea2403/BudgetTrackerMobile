@@ -8,6 +8,7 @@ import '../models/transaction_model.dart';
 import 'package:intl/intl.dart'; // Cần để định dạng tiền
 import 'package:flutter_slidable/flutter_slidable.dart';
 import '../providers/category_icons.dart';
+import 'package:provider/provider.dart';
 
 class BudgetScreen extends StatelessWidget {
   const BudgetScreen({super.key});
@@ -20,8 +21,7 @@ class BudgetScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final firestoreService = FirestoreService();
-
+    final firestoreService = Provider.of<FirestoreService>(context);
     // === BƯỚC 1: ĐÃ XÓA SCAFFOLD VÀ FAB ===
     // CHỈ TRẢ VỀ STREAMBUILDER
     return StreamBuilder<List<BudgetModel>>(
@@ -109,7 +109,7 @@ class BudgetScreen extends StatelessWidget {
   Widget _buildBudgetCard(BuildContext context, BudgetModel budget,
       double currentSpending, double percent) {
     final bool isOverBudget = currentSpending > budget.limitAmount;
-    final Color progressColor = isOverBudget ? Colors.redAccent : Colors.green;
+    final Color progressColor = isOverBudget ? Colors.redAccent : Colors.blue;
 
     // 1. BỌC BẰNG SLIDABLE
     return Slidable(
@@ -155,7 +155,7 @@ class BudgetScreen extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       radius: 22, // Kích thước (22)
-                      backgroundColor: getCategoryColor(budget.category, isExpense: true).withOpacity(0.1),
+                      backgroundColor: getCategoryColor(budget.category, isExpense: true).withAlpha(26),
                       child: Icon(
                         getCategoryIcon(budget.category), // <-- Gọi hàm helper
                         color: getCategoryColor(budget.category, isExpense: true),

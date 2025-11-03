@@ -4,7 +4,6 @@ class CategoryModel {
   final String id;        // Tên (Vd: "Ăn uống", "Lương")
   final String name;      // Tên (Vd: "Ăn uống")
   final bool isExpense; // Là chi tiêu (true) hay thu nhập (false)
-  // (Chúng ta sẽ bỏ qua icon và kéo thả để giữ đơn giản)
 
   CategoryModel({
     required this.id,
@@ -21,7 +20,6 @@ class CategoryModel {
     );
   }
   
-  // === THÊM HÀM NÀY VÀO ===
   // (Bắt buộc phải có để 'withConverter' trong service hoạt động)
   Map<String, dynamic> toMap() {
     return {
@@ -29,6 +27,5 @@ class CategoryModel {
       'isExpense': isExpense,
     };
   }
-  // === KẾT THÚC THÊM ===
 }
 

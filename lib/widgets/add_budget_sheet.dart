@@ -1,7 +1,7 @@
 // lib/widgets/add_budget_sheet.dart
 
 import 'package:flutter/material.dart';
-import '../services/firestore_service.dart'; // Import service để gọi hàm add
+import '../services/firestore_service.dart';
 import '../providers/category_icons.dart';
 
 
@@ -74,7 +74,7 @@ class _AddBudgetSheetState extends State<AddBudgetSheet> {
           ),
           const SizedBox(height: 24),
           
-          // === 1. "ĐỘ" LẠI DANH MỤC (THAY THẾ DROPDOWN) ===
+          // 1. DANH MỤC
       const Text(
         'Danh mục Chi Tiêu', // Tiêu đề mới
         style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -97,7 +97,7 @@ class _AddBudgetSheetState extends State<AddBudgetSheet> {
               padding: const EdgeInsets.symmetric(horizontal: 4.0),
               child: ChoiceChip(
                 avatar: CircleAvatar(
-                  backgroundColor: color.withOpacity(0.1),
+                  backgroundColor: color.withAlpha(26),
                   child: Icon(icon, color: color, size: 18),
                 ),
                 label: Text(category),
@@ -117,7 +117,6 @@ class _AddBudgetSheetState extends State<AddBudgetSheet> {
           },
         ),
       ),
-      // === KẾT THÚC "ĐỘ" ===
           
           const SizedBox(height: 16),
 

@@ -20,7 +20,7 @@ class FirestoreService {
   }
 
   // 3. HÀM LẤY DỮ LIỆU (READ)
-  // Chúng ta dùng Stream để lắng nghe dữ liệu "live"
+  // Dùng Stream để lắng nghe dữ liệu "live"
   // Bất cứ khi nào dữ liệu trên server thay đổi, StreamBuilder sẽ tự động cập nhật UI
   Stream<List<TransactionModel>> getTransactions() {
     return _transactionsRef
@@ -29,18 +29,15 @@ class FirestoreService {
         .map((snapshot) {
       // Dùng .map để biến đổi Stream<QuerySnapshot> thành Stream<List<TransactionModel>>
       return snapshot.docs.map((doc) {
-        // Dùng factory constructor 'fromFirestore' mà chúng ta đã tạo
         return TransactionModel.fromFirestore(doc);
       }).toList();
     });
   }
 
   // 4. HÀM THÊM GIAO DỊCH (CREATE)
-  // Chúng ta không cần truyền ID, Firestore sẽ tự tạo
   Future<void> addTransaction(String title, double amount, DateTime date,
       bool isExpense, String category) {
     
-    // add() sẽ tự động tạo một Document ID ngẫu nhiên
     return _transactionsRef.add({
       'title': title,
       'amount': amount,
@@ -81,7 +78,6 @@ Stream<List<BudgetModel>> getBudgets() {
 
 // 8. HÀM THÊM NGÂN SÁCH (CREATE)
 Future<void> addBudget(String category, double limitAmount) {
-  // Chúng ta dùng set() với ID là tên danh mục
   // để đảm bảo mỗi danh mục chỉ có 1 ngân sách
   // Vd: 'Ăn uống' sẽ là ID
   return _budgetsRef.doc(category).set({

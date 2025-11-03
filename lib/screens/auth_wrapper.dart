@@ -2,7 +2,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'main_screen.dart';
-import 'auth_screen.dart'; // Chúng ta sẽ tạo file này ở bước 4
+import 'auth_screen.dart';
+import 'package:provider/provider.dart';
+import '../services/firestore_service.dart';
 
 class AuthWrapper extends StatelessWidget {
   const AuthWrapper({super.key});
@@ -20,8 +22,11 @@ class AuthWrapper extends StatelessWidget {
 
         // Nếu có dữ liệu (snapshot.hasData), nghĩa là user đã đăng nhập
         if (snapshot.hasData) {
-          return const MainScreen(); // Đi đến màn hình chính
-        }
+return Provider<FirestoreService>(
+            create: (_) => FirestoreService(),
+            child: const MainScreen(),
+          );
+          }
 
         // Nếu không, user chưa đăng nhập
         return const AuthScreen(); // Đi đến màn hình đăng nhập

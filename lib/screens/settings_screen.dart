@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/theme_provider.dart';
-import 'package:firebase_auth/firebase_auth.dart'; // <-- Cần để Đăng xuất
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:budget_tracker/screens/help_screen.dart';
 import 'category_settings_screen.dart';
+import '../services/firestore_service.dart';
+import 'edit_profile_screen.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
 
   // Hàm helper để "dịch" tên ThemeMode
   String _getThemeModeName(ThemeMode mode) {
@@ -28,7 +36,7 @@ class SettingsScreen extends StatelessWidget {
       child: Text(
         title.toUpperCase(),
         style: TextStyle(
-          color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.6),
+          color: Theme.of(context).textTheme.bodySmall?.color?.withAlpha(153),
           fontWeight: FontWeight.bold,
           fontSize: 12,
         ),
@@ -41,10 +49,9 @@ class SettingsScreen extends StatelessWidget {
     final themeProvider = Provider.of<ThemeProvider>(context);
     final user = FirebaseAuth.instance.currentUser; // Lấy thông tin user
 
-    // Dùng ListView thay vì Column
     return ListView(
       children: [
-        // === 1. KHỐI TÀI KHOẢN (GIỐNG APP "XỊN") ===
+        // 1. KHỐI TÀI KHOẢN
         _buildSectionTitle(context, 'Tài khoản'),
         Card(
           margin: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -52,6 +59,14 @@ class SettingsScreen extends StatelessWidget {
             leading: const Icon(Icons.account_circle_outlined, size: 30),
             title: const Text('Tài khoản của bạn'),
             subtitle: Text(user?.email ?? 'Chưa đăng nhập'), // Hiển thị email
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (ctx) => const EditProfileScreen()),
+              ).then((_) async {
+                await FirebaseAuth.instance.currentUser?.reload();
+                setState(() {}); 
+              });
+            },
           ),
         ),
         Card(
@@ -63,9 +78,7 @@ class SettingsScreen extends StatelessWidget {
               style: TextStyle(color: Colors.red[400]),
             ),
           onTap: () {
-            Navigator.of(context).push(
-              MaterialPageRoute(builder: (ctx) => const CategorySettingsScreen()),
-              );              // Thêm xác nhận trước khi thoát
+              // Thêm xác nhận trước khi thoát
               showDialog(
                 context: context,
                 builder: (ctx) => AlertDialog(
@@ -106,7 +119,7 @@ class SettingsScreen extends StatelessWidget {
                 secondary: const Icon(Icons.light_mode_outlined),
                 value: ThemeMode.light,
                 groupValue: themeProvider.themeMode,
-                activeColor: Colors.green,
+                activeColor: Colors.blue,
                 onChanged: (newMode) {
                   if (newMode != null) {
                     themeProvider.setThemeMode(newMode);
@@ -118,7 +131,7 @@ class SettingsScreen extends StatelessWidget {
                 secondary: const Icon(Icons.dark_mode_outlined),
                 value: ThemeMode.dark,
                 groupValue: themeProvider.themeMode,
-                activeColor: Colors.green,
+                activeColor: Colors.blue,
                 onChanged: (newMode) {
                   if (newMode != null) {
                     themeProvider.setThemeMode(newMode);
@@ -130,7 +143,7 @@ class SettingsScreen extends StatelessWidget {
                 secondary: const Icon(Icons.settings_system_daydream_outlined),
                 value: ThemeMode.system,
                 groupValue: themeProvider.themeMode,
-                activeColor: Colors.green,
+                activeColor: Colors.blue,
                 onChanged: (newMode) {
                   if (newMode != null) {
                     themeProvider.setThemeMode(newMode);
@@ -141,7 +154,7 @@ class SettingsScreen extends StatelessWidget {
           ),
         ),
         
-        // === 3. KHỐI PLACEHOLDER (GIỐNG APP "XỊN") ===
+        // === 3. KHỐI PLACEHOLDER ===
         Card(
           margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
           child: Column(
@@ -150,7 +163,23 @@ class SettingsScreen extends StatelessWidget {
                 leading: const Icon(Icons.category_outlined),
                 title: const Text('Cài đặt danh mục'),
                 trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
-                onTap: () {},
+                onTap: () {
+                  final firestoreService = Provider.of<FirestoreService>(context, listen: false);
+
+                  // 2. Mở màn hình mới
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (newContext) { 
+                        // 3. "Tiêm" (re-provide) "chìa khóa xịn"
+                        //    cho màn hình mới (CategorySettingsScreen)
+                        return Provider<FirestoreService>.value(
+                          value: firestoreService,
+                          child: const CategorySettingsScreen(),
+                        );
+                      },
+                    ),
+                  );
+                },
               ),
               ListTile(
                 leading: const Icon(Icons.paid_outlined),

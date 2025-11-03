@@ -3,7 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:introduction_screen/introduction_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'auth_wrapper.dart'; // Import màn hình "gác cổng"
+import 'auth_wrapper.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
@@ -20,6 +20,7 @@ class OnboardingScreen extends StatelessWidget {
     // 2. Chuyển đến màn hình AuthWrapper
     // pushReplacement sẽ thay thế màn hình hiện tại
     // (để người dùng không thể nhấn "Back" quay lại onboarding)
+    if (!context.mounted) return;
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(builder: (_) => const AuthWrapper()),
     );

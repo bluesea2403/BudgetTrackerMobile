@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../models/transaction_model.dart';
 import '../services/firestore_service.dart';
-import 'package:intl/intl.dart'; // Cần để định dạng tiền
-import 'package:lottie/lottie.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 // Chuyển thành StatefulWidget để quản lý TabController
 class ReportsScreen extends StatefulWidget {
@@ -18,7 +18,6 @@ class ReportsScreen extends StatefulWidget {
 class _ReportsScreenState extends State<ReportsScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  final firestoreService = FirestoreService();
   DateTime _selectedMonth = DateTime.now();
 
   @override
@@ -30,7 +29,7 @@ class _ReportsScreenState extends State<ReportsScreen>
 
   @override
   void dispose() {
-    _tabController.dispose(); // Hủy controller khi không dùng
+    _tabController.dispose(); 
     super.dispose();
   }
   // === 2. HÀM HELPER MỚI (ĐỂ ĐIỀU KHIỂN THÁNG) ===
@@ -95,6 +94,7 @@ class _ReportsScreenState extends State<ReportsScreen>
 
   @override
   Widget build(BuildContext context) {
+    final firestoreService = Provider.of<FirestoreService>(context);
     final double topPadding =
         kToolbarHeight + MediaQuery.of(context).padding.top;
 
@@ -107,9 +107,9 @@ class _ReportsScreenState extends State<ReportsScreen>
           color: Theme.of(context).scaffoldBackgroundColor, // Màu nền
           child: TabBar(
             controller: _tabController,
-            labelColor: Colors.green, // Màu chữ của tab được chọn
+            labelColor: Colors.blue, // Màu chữ của tab được chọn
             unselectedLabelColor: Colors.grey, // Màu chữ tab không được chọn
-            indicatorColor: Colors.green, // Màu của vạch chân
+            indicatorColor: Colors.blue, // Màu của vạch chân
             tabs: const [
               Tab(text: 'CHI PHÍ'),
               Tab(text: 'THU NHẬP'),
@@ -233,12 +233,12 @@ class _ReportsScreenState extends State<ReportsScreen>
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 child: ListTile(
                   leading: CircleAvatar(
-                    backgroundColor: color.withOpacity(0.2),
+                    backgroundColor: color.withAlpha(51),
                     child: Icon(Icons.circle, color: color, size: 16),
                   ),
                   title: Text(category),
                   trailing: Text(
-                    '${amount.toStringAsFixed(0)}đ', // (Bỏ Compact cho rõ ràng)
+                    '${amount.toStringAsFixed(0)}đ', 
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),
@@ -250,7 +250,7 @@ class _ReportsScreenState extends State<ReportsScreen>
     );
   }
 
-  // === HÀM HELPER MỚI: LẤY MÀU (XỊN HƠN) ===
+  //  HÀM HELPER
   Color _getColorForCategory(String category, bool isExpense) {
     // Danh sách màu cho CHI TIÊU (Màu nóng)
     final List<Color> expenseColors = [
@@ -259,8 +259,8 @@ class _ReportsScreenState extends State<ReportsScreen>
     ];
     // Danh sách màu cho THU NHẬP (Màu lạnh)
     final List<Color> incomeColors = [
-      Colors.green[400]!, Colors.blue[400]!, Colors.teal[400]!,
-      Colors.indigo[300]!, Colors.lightGreen[400]!,
+      Colors.blue[400]!, Colors.lightBlue[400]!, Colors.cyan[400]!,
+      Colors.indigo[300]!, Colors.blue[400]!,
     ];
 
     final colors = isExpense ? expenseColors : incomeColors;
@@ -268,11 +268,7 @@ class _ReportsScreenState extends State<ReportsScreen>
     return colors[hash % colors.length];
   }
 
-  // === HÀM HELPER MỚI: MÀN HÌNH TRỐNG "LOTTIE" ===
-  // (Chúng ta copy y hệt code Lottie từ 'budget_screen' sang)
   Widget _buildEmptyState({String message = 'Không có dữ liệu trong kỳ này.'}) {
-    // (Hãy import 'package:lottie/lottie.dart'; ở đầu file)
-    // (Và đảm bảo file 'piggy_bank.json' của bạn đúng tên)
     /*
     return Center(
       child: Column(
@@ -297,7 +293,6 @@ class _ReportsScreenState extends State<ReportsScreen>
       ),
     );
     */
-    // Tạm thời dùng Text, bạn có thể thay bằng Lottie sau
     return Center(
       child: Text(
         message,

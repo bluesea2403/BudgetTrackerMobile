@@ -3,7 +3,6 @@
 import 'package:flutter/material.dart';
 
 class AddOptionsModal extends StatelessWidget {
-  // 2 hàm này sẽ được truyền từ 'main_screen.dart'
   final VoidCallback onAddExpense; // Khi nhấn nút "Chi phí"
   final VoidCallback onAddIncome;  // Khi nhấn nút "Thu nhập"
 
@@ -52,7 +51,6 @@ class AddOptionsModal extends StatelessWidget {
             onTap: onAddIncome, // Gọi hàm được truyền vào
           ),
           
-          // (Chúng ta sẽ bỏ qua "Chuyển khoản" và "Ngân sách" để giữ đơn giản)
         ],
       ),
     );

@@ -73,8 +73,8 @@ class HomeScreen extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            Colors.green[600]!,
-            Colors.green[400]!,
+            Colors.blue[600]!,
+            Colors.blue[400]!,
           ],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
@@ -336,7 +336,7 @@ class HomeScreen extends StatelessWidget {
     
     // (Các khai báo biến này giữ nguyên)
     final dateFormatted = '${tx.date.day}/${tx.date.month}/${tx.date.year}';
-    final color = tx.isExpense ? Colors.redAccent : Colors.green;
+    final color = tx.isExpense ? Colors.redAccent : Colors.blue;
 
     // BỌC MỌI THỨ BẰNG SLIDABLE
     return Slidable(

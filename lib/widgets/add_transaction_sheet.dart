@@ -6,13 +6,11 @@ import '../models/transaction_model.dart'; // <--- NHỚ IMPORT MODEL
 import '../providers/category_icons.dart';
 
 class AddTransactionSheet extends StatefulWidget {
-  // === BẮT ĐẦU SỬA ===
   
   // 1. Thêm 2 tham số mới
   final TransactionModel? existingTransaction; // Chứa giao dịch cần sửa (nếu có)
   final Function(String id, String title, double amount, DateTime date, bool isExpense, String category)? onUpdateTransaction;
   
-  // Tham số cũ
   final Function(String title, double amount, DateTime date, bool isExpense, String category) onAddTransaction;
   final bool defaultIsExpense;
   const AddTransactionSheet({
@@ -22,7 +20,6 @@ class AddTransactionSheet extends StatefulWidget {
     this.onUpdateTransaction, // Thêm vào constructor
     required this.defaultIsExpense,
   });
-  // === KẾT THÚC SỬA ===
 
   @override
   State<AddTransactionSheet> createState() => _AddTransactionSheetState();
@@ -41,11 +38,8 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
     'Lương', 'Thưởng', 'Thu nhập phụ', 'Khác'
   ];
 
-  // === BẮT ĐẦU SỬA ===
   bool _isEditMode = false; // Biến để biết đang ở chế độ Sửa hay Thêm
-  // === KẾT THÚC SỬA ===
 
-  // === BẮT ĐẦU SỬA ===
   // 2. Dùng initState để đổ dữ liệu cũ vào form
   @override
   void initState() {
@@ -56,7 +50,7 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
       final tx = widget.existingTransaction!;
       
       _titleController.text = tx.title;
-      _amountController.text = tx.amount.toStringAsFixed(0); // Bỏ phần .00
+      _amountController.text = tx.amount.toStringAsFixed(0); 
       _selectedDate = tx.date;
       _isExpense = tx.isExpense;
       _selectedCategory = tx.category;
@@ -65,12 +59,10 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
       _isEditMode = false;
       _selectedDate = DateTime.now();
       _isExpense = widget.defaultIsExpense;
-      _selectedCategory = _isExpense ? _expenseCategories.first : _incomeCategories.first; // Mặc định category
+      _selectedCategory = _isExpense ? _expenseCategories.first : _incomeCategories.first;
     }
   }
-  // === KẾT THÚC SỬA ===
 
-  // === THAY HÀM CŨ BẰNG HÀM MỚI NÀY ===
   void _presentDatePicker() async {
     final pickedDate = await showDatePicker(
       context: context,
@@ -122,9 +114,7 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
     }
   }
 
-  // === KẾT THÚC THAY THẾ ===
 
-  // === BẮT ĐẦU SỬA ===
   // 3. Sửa lại hàm Submit
   void _submitData() {
     final enteredTitle = _titleController.text;
@@ -160,7 +150,6 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
     // Tự động đóng bottom sheet
     Navigator.of(context).pop();
   }
-  // === KẾT THÚC SỬA ===
 
   @override
   void dispose() {
@@ -172,14 +161,12 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
   @override
   // lib/widgets/add_transaction_sheet.dart
 
-  // === THAY THẾ TOÀN BỘ HÀM build() CŨ BẰNG HÀM NÀY ===
   @override
   Widget build(BuildContext context) {
     final mediaQuery = MediaQuery.of(context);
     final bottomPadding = mediaQuery.viewInsets.bottom;
     final categories = _isExpense ? _expenseCategories : _incomeCategories;
 
-    // Đảm bảo _selectedCategory luôn hợp lệ
     if (!categories.contains(_selectedCategory)) {
       _selectedCategory = categories.first;
     }
@@ -209,7 +196,7 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
             ),
             const SizedBox(height: 16),
 
-            // === 1. Ô NHẬP TIỀN "XỊN" ===
+            // 1. Ô NHẬP TIỀN
             TextField(
               controller: _amountController,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
@@ -227,7 +214,7 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
             ),
             const SizedBox(height: 16),
 
-            // === 2. Ô NHẬP TIÊU ĐỀ (Giữ nguyên) ===
+            // 2. Ô NHẬP TIÊU ĐỀ
             TextField(
               controller: _titleController,
               decoration: InputDecoration(
@@ -240,7 +227,7 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
             ),
             const SizedBox(height: 20),
             
-            // === 3. SWITCH (Giữ nguyên) ===
+            // 3. SWITCH
             Row(
               mainAxisAlignment: MainAxisAlignment.center, // Cho ra giữa
               children: [
@@ -253,15 +240,22 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
                       _selectedCategory = (_isExpense ? _expenseCategories : _incomeCategories).first;
                     });
                   },
-                  activeColor: Colors.redAccent,
-                  inactiveThumbColor: Colors.green,
+                  activeTrackColor: Colors.redAccent.withOpacity(0.5),
+                  inactiveTrackColor: Colors.green.withOpacity(0.5),
+                  thumbColor: MaterialStateProperty.resolveWith<Color>((states) {
+            if (states.contains(MaterialState.selected)) {
+              return Colors.redAccent; // Màu khi BẬT (isExpense = true)
+            }
+            return Colors.green; // Màu khi TẮT (isExpense = false)
+          }),
+                  
                 ),
                 const Text('Chi tiêu', style: TextStyle(fontSize: 16)),
               ],
             ),
             const SizedBox(height: 16),
 
-            // === 4. CHỌN DANH MỤC (LỘT XÁC) ===
+            // 4. CHỌN DANH MỤC 
             const Text(
               'Chọn Danh mục',
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -281,7 +275,7 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
                     padding: const EdgeInsets.symmetric(horizontal: 4.0),
                     child: ChoiceChip(
                       avatar: CircleAvatar( // Dùng CircleAvatar
-                      backgroundColor: getCategoryColor(category, isExpense: _isExpense).withOpacity(0.1),
+                      backgroundColor: getCategoryColor(category, isExpense: _isExpense).withAlpha(26),
                       child: Icon(
                         icon, // 'icon' đã được lấy ở trên
                         color: getCategoryColor(category, isExpense: _isExpense), 

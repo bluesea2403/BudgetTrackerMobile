@@ -1,20 +1,17 @@
 // lib/screens/main_screen.dart
 
 import 'package:flutter/material.dart';
-import 'home_screen.dart'; // Tab 1: Màn hình chính của chúng ta
-import 'settings_screen.dart'; // Tab 3: Màn hình Cài đặt
-// Chúng ta sẽ tạo 'reports_screen' ngay sau đây
+import 'home_screen.dart';
+import 'settings_screen.dart';
 import 'reports_screen.dart'; 
-// Thêm vào đầu file main_screen.dart
 import '../services/firestore_service.dart';
 import '../models/transaction_model.dart';
 import '../widgets/add_transaction_sheet.dart';
-import 'package:firebase_auth/firebase_auth.dart'; // Cần cho hàm _addNewTransaction (nếu bạn có)
-import 'package:cloud_firestore/cloud_firestore.dart'; // Cần cho StreamBuilder
 import '../widgets/add_options_modal.dart';
 import 'budget_screen.dart';
 import '../widgets/add_budget_sheet.dart';
 import '../widgets/filter_modal_sheet.dart';
+import 'package:provider/provider.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -28,11 +25,13 @@ class _MainScreenState extends State<MainScreen> {
 DateTime? _filterStartDate;
 DateTime? _filterEndDate;
 bool? _filterIsExpense; // null = Tất cả, true = Chi phí, false = Thu nhập
-  @override
-
-
-
-  final FirestoreService _firestoreService = FirestoreService();
+late FirestoreService _firestoreService;
+@override
+  void didChangeDependencies() {
+  super.didChangeDependencies();
+  // Nhận "chìa khóa xịn" từ Provider (ở AuthWrapper)
+  _firestoreService = Provider.of<FirestoreService>(context);
+}
 // 1. HÀM THÊM GIAO DỊCH MỚI
   void _addNewTransaction(String title, double amount, DateTime date,
       bool isExpense, String category) {
@@ -247,7 +246,7 @@ void _showAddOptions(BuildContext context) {
     // Ẩn/Hiện nút dựa trên tab
     visible: _selectedIndex == 0 || _selectedIndex == 2, // Chỉ hiện ở tab Tổng quan (0) và Ngân sách (2)
     child: FloatingActionButton(
-      backgroundColor: Colors.green,
+      backgroundColor: Colors.blue,
       onPressed: () {
         // === LOGIC THÔNG MINH ===
         if (_selectedIndex == 0) {
@@ -284,12 +283,12 @@ void _showAddOptions(BuildContext context) {
                     children: [
                       Icon(
                         Icons.home_outlined,
-                        color: _selectedIndex == 0 ? Colors.green : Colors.grey,
+                        color: _selectedIndex == 0 ? Colors.blue : Colors.grey,
                       ),
                       Text(
                         'Tổng quan',
                         style: TextStyle(
-                          color: _selectedIndex == 0 ? Colors.green : Colors.grey,
+                          color: _selectedIndex == 0 ? Colors.blue : Colors.grey,
                           fontSize: 10,
                         ),
                       ),
@@ -308,12 +307,12 @@ void _showAddOptions(BuildContext context) {
                     children: [
                       Icon(
                         Icons.bar_chart_outlined,
-                        color: _selectedIndex == 1 ? Colors.green : Colors.grey,
+                        color: _selectedIndex == 1 ? Colors.blue : Colors.grey,
                       ),
                       Text(
                         'Báo cáo',
                         style: TextStyle(
-                          color: _selectedIndex == 1 ? Colors.green : Colors.grey,
+                          color: _selectedIndex == 1 ? Colors.blue : Colors.grey,
                           fontSize: 10,
                         ),
                       ),
@@ -333,12 +332,12 @@ void _showAddOptions(BuildContext context) {
                 children: [
                   Icon(
                     Icons.pie_chart_outline, // Icon mới
-                    color: _selectedIndex == 2 ? Colors.green : Colors.grey,
+                    color: _selectedIndex == 2 ? Colors.blue : Colors.grey,
                   ),
                   Text(
                     'Ngân sách',
                     style: TextStyle(
-                      color: _selectedIndex == 2 ? Colors.green : Colors.grey,
+                      color: _selectedIndex == 2 ? Colors.blue : Colors.grey,
                       fontSize: 10,
                     ),
                   ),
@@ -355,12 +354,12 @@ void _showAddOptions(BuildContext context) {
                     children: [
                       Icon(
                         Icons.settings_outlined,
-                        color: _selectedIndex == 3 ? Colors.green : Colors.grey,
+                        color: _selectedIndex == 3 ? Colors.blue : Colors.grey,
                       ),
                       Text(
                         'Cài đặt',
                         style: TextStyle(
-                          color: _selectedIndex == 3 ? Colors.green : Colors.grey,
+                          color: _selectedIndex == 3 ? Colors.blue : Colors.grey,
                           fontSize: 10,
                         ),
                       ),

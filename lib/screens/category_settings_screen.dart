@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import '../services/firestore_service.dart';
 import '../models/category_model.dart';
+import 'package:provider/provider.dart';
 
 class CategorySettingsScreen extends StatefulWidget {
   const CategorySettingsScreen({super.key});
@@ -14,7 +15,7 @@ class CategorySettingsScreen extends StatefulWidget {
 class _CategorySettingsScreenState extends State<CategorySettingsScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  final FirestoreService _firestoreService = FirestoreService();
+  late FirestoreService _firestoreService;
 
   @override
   void initState() {
@@ -25,6 +26,12 @@ class _CategorySettingsScreenState extends State<CategorySettingsScreen>
       setState(() {}); 
     });
   }
+  @override
+  void didChangeDependencies() {
+  super.didChangeDependencies();
+  // Nhận "chìa khóa xịn"
+  _firestoreService = Provider.of<FirestoreService>(context);
+}
 
   @override
   void dispose() {
