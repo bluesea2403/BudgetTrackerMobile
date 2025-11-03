@@ -32,7 +32,7 @@ class TransactionModel {
       category: data['category'] ?? 'Khác',
     );
   }
-
+ 
   // Phương thức để chuyển đổi TransactionModel thành một Map
   // (Hữu ích khi ghi dữ liệu lên Firestore)
   Map<String, dynamic> toMap() {

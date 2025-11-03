@@ -138,8 +138,6 @@ void _showAddOptions(BuildContext context) {
             IconButton(
               icon: const Icon(Icons.filter_list_outlined),
               onPressed: () {
-              // === BẮT ĐẦU SỬA ===
-              // Mở Modal "xịn"
               showModalBottomSheet(
                 context: context,
                 isScrollControlled: true,
@@ -163,7 +161,6 @@ void _showAddOptions(BuildContext context) {
                   );
                 },
               );
-              // === KẾT THÚC SỬA ===
             },
           ),
 
@@ -177,7 +174,6 @@ void _showAddOptions(BuildContext context) {
       ),
       
       // 2. Thân app (tự động đổi theo tab)
-      // === BẮT ĐẦU SỬA LỖI ===
       body: IndexedStack( // Dùng IndexedStack để giữ state của các tab
         index: _selectedIndex,
         children: <Widget>[
@@ -217,11 +213,10 @@ void _showAddOptions(BuildContext context) {
                 // Nếu vượt qua 3 bộ lọc -> Giữ lại
                 return true; 
               }).toList();
-              // === KẾT THÚC LOGIC LỌC MỚI ===
 
               // 4. Truyền danh sách ĐÃ LỌC
               return HomeScreen(
-                transactions: filteredTransactions, // <--- SỬA Ở ĐÂY
+                transactions: filteredTransactions, 
                 onEdit: _startEditTransaction,
                 onDelete: _deleteTransaction,
               );
@@ -238,10 +233,8 @@ void _showAddOptions(BuildContext context) {
           const SettingsScreen(),
         ],
       ),
-      // === KẾT THÚC SỬA LỖI ===
       
       // 3. Nút Thêm mới (FAB)
-      // === THAY THẾ TOÀN BỘ KHỐI NÀY ===
   floatingActionButton: Visibility(
     // Ẩn/Hiện nút dựa trên tab
     visible: _selectedIndex == 0 || _selectedIndex == 2, // Chỉ hiện ở tab Tổng quan (0) và Ngân sách (2)
@@ -260,7 +253,6 @@ void _showAddOptions(BuildContext context) {
       child: const Icon(Icons.add),
     ),
   ),
-  // === KẾT THÚC THAY THẾ ===
 
   floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
 

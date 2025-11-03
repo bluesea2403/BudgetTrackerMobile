@@ -31,7 +31,6 @@ class BudgetScreen extends StatelessWidget {
           return const Center(child: CircularProgressIndicator());
         }
         if (!budgetSnapshot.hasData || budgetSnapshot.data!.isEmpty) {
-  // === BẮT ĐẦU SỬA ===
   return Center(
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -54,7 +53,6 @@ class BudgetScreen extends StatelessWidget {
       ],
     ),
   );
-  // === KẾT THÚC SỬA ===
 }
 
         final budgets = budgetSnapshot.data!;
@@ -102,7 +100,6 @@ class BudgetScreen extends StatelessWidget {
         );
       },
     );
-    // KHÔNG CÒN SCAFFOLD HAY FAB Ở ĐÂY NỮA
   }
   
   // Widget helper để "vẽ" một Card ngân sách (Giữ nguyên)
@@ -136,7 +133,7 @@ class BudgetScreen extends StatelessWidget {
         ],
       ),
 
-      // 3. CARD NỘI DUNG (ĐÃ XÓA NÚT THÙNG RÁC)
+      // 3. CARD NỘI DUNG
       child: Card(
         elevation: 3,
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

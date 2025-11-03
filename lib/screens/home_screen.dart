@@ -330,7 +330,6 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  // GIỮ PHẦN NÀY
   Widget _buildTransactionItem(BuildContext context, TransactionModel tx,
       VoidCallback onDelete, VoidCallback onEdit) {
     
@@ -367,7 +366,7 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
 
-      // === PHẦN GIAO DIỆN (ĐÃ ĐƯỢC DỌN DẸP) ===
+      // === PHẦN GIAO DIỆN ===
       child: Card(
         elevation: 3,
         margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
@@ -397,9 +396,7 @@ class HomeScreen extends StatelessWidget {
             style: const TextStyle(color: Colors.grey),
           ),
 
-          // === DỌN DẸP LỚN NHẤT ===
           // 4. TRAILING: CHỈ CÒN LẠI SỐ TIỀN
-          // (Chúng ta đã XÓA nút thùng rác 🗑️ và `Column`)
           trailing: Text(
             '${tx.isExpense ? '-' : '+'} ${_formatCurrency(tx.amount)}',
             style: TextStyle(
@@ -408,7 +405,6 @@ class HomeScreen extends StatelessWidget {
               color: color,
             ),
           ),
-          // === KẾT THÚC DỌN DẸP ===
         ),
       ),
     );
