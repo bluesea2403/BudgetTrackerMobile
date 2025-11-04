@@ -1,5 +1,5 @@
 // lib/screens/main_screen.dart
-
+// Màn hình mẹ (Chính)
 import 'package:flutter/material.dart';
 import 'home_screen.dart';
 import 'settings_screen.dart';
@@ -22,6 +22,7 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0; // Tab hiện tại đang được chọn
+  // Các biến lọc
 DateTime? _filterStartDate;
 DateTime? _filterEndDate;
 bool? _filterIsExpense; // null = Tất cả, true = Chi phí, false = Thu nhập
@@ -174,7 +175,7 @@ void _showAddOptions(BuildContext context) {
       ),
       
       // 2. Thân app (tự động đổi theo tab)
-      body: IndexedStack( // Dùng IndexedStack để giữ state của các tab
+      body: IndexedStack( // Dùng IndexedStack để giữ state của các tab, chuyển đổi giữa các tab
         index: _selectedIndex,
         children: <Widget>[
           
@@ -190,7 +191,7 @@ void _showAddOptions(BuildContext context) {
               }
               final allTransactions = snapshot.data ?? [];
 
-              // LOGIC LỌC (giống hệt code trong initState cũ)
+              // LOGIC LỌC 
               final filteredTransactions = allTransactions.where((tx) {
                 // 1. Lọc theo Loại (Thu/Chi)
                 if (_filterIsExpense != null) {
@@ -241,9 +242,9 @@ void _showAddOptions(BuildContext context) {
     child: FloatingActionButton(
       backgroundColor: Colors.blue,
       onPressed: () {
-        // === LOGIC THÔNG MINH ===
+        // LOGIC THÔNG MINH
         if (_selectedIndex == 0) {
-          // Nếu là tab Tổng quan
+          // Nếu đang tab Tổng quan
           _showAddOptions(context); // Mở modal chọn Chi tiêu/Thu nhập
         } else if (_selectedIndex == 2) {
           // Nếu là tab Ngân sách
@@ -256,7 +257,7 @@ void _showAddOptions(BuildContext context) {
 
   floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
 
-      // 4. Thanh Điều Hướng Dưới (BottomNavigationBar)
+      // 4. Thanh Điều Hướng Dưới 4 TAB (BottomNavigationBar)
       bottomNavigationBar: BottomAppBar(
         shape: const CircularNotchedRectangle(), // Tạo "vết lõm" cho nút FAB
         notchMargin: 6.0,

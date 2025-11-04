@@ -1,6 +1,6 @@
 // lib/providers/category_icons.dart
 import 'package:flutter/material.dart';
-
+// Hỗ trợ icon danh mục
 // Hàm helper để lấy IconData từ tên danh mục
 IconData getCategoryIcon(String categoryName) {
   switch (categoryName.toLowerCase()) {

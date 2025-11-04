@@ -5,8 +5,8 @@ import '../models/transaction_model.dart';
 import '../services/firestore_service.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-
-// Chuyển thành StatefulWidget để quản lý TabController
+// Màn hình báo cáo
+// StatefulWidget để quản lý TabController
 class ReportsScreen extends StatefulWidget {
   const ReportsScreen({super.key});
 
@@ -57,7 +57,7 @@ class _ReportsScreenState extends State<ReportsScreen>
       });
     }
   }
-// === 3. WIDGET MỚI (BỘ CHỌN THÁNG) ===
+// === 3. WIDGET (BỘ CHỌN THÁNG) ===
   Widget _buildMonthSelector() {
     final now = DateTime.now();
     // Kiểm tra xem có được phép "tiến" (nút >) không
@@ -275,7 +275,7 @@ class _ReportsScreenState extends State<ReportsScreen>
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Lottie.asset(
-            'assets/animations/piggy_bank.json', // <-- ĐỔI TÊN FILE CỦA BẠN
+            'assets/animations/piggy_bank.json',
             height: 200,
           ),
           const SizedBox(height: 16),

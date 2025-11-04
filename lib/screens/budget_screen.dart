@@ -9,7 +9,8 @@ import 'package:intl/intl.dart'; // Cần để định dạng tiền
 import 'package:flutter_slidable/flutter_slidable.dart';
 import '../providers/category_icons.dart';
 import 'package:provider/provider.dart';
-
+// Màn hình ngân sách 
+// Sử dụng StreamBuilder lồng StreamBuilder để vừa lấy Ngân Sách, vừa lấy Giao dịch
 class BudgetScreen extends StatelessWidget {
   const BudgetScreen({super.key});
 
@@ -35,6 +36,7 @@ class BudgetScreen extends StatelessWidget {
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
+        // Con Heo Ani...
         Lottie.asset(
           'assets/animations/piggy_bank.json', // File con heo
           height: 200, // Chiều cao animation
@@ -174,6 +176,7 @@ class BudgetScreen extends StatelessWidget {
             const SizedBox(height: 16),
 
             // Dòng 2: Thanh tiến trình (Progress Bar)
+            // Tính toán % đã tiêu và "vẽ" thanh tiến trình
             LinearPercentIndicator(
               percent: percent, // % (vd: 0.5)
               lineHeight: 20.0,

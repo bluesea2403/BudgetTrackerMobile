@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
+// Màn hình sửa hồ sơ
 
   @override
   State<EditProfileScreen> createState() => _EditProfileScreenState();

@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-
+// Danh mục, phông bạt
 class CategoryModel {
   final String id;        // Tên (Vd: "Ăn uống", "Lương")
   final String name;      // Tên (Vd: "Ăn uống")

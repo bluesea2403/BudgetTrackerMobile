@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import '../services/firestore_service.dart';
 import '../models/category_model.dart';
 import 'package:provider/provider.dart';
-
+// Thêm, xóa danh mục phông bạt
 class CategorySettingsScreen extends StatefulWidget {
   const CategorySettingsScreen({super.key});
 

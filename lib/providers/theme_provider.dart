@@ -1,5 +1,5 @@
 // lib/providers/theme_provider.dart
-
+// Quản lý theme sáng/ tối
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

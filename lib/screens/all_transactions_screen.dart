@@ -5,7 +5,7 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:intl/intl.dart';
 import '../models/transaction_model.dart';
 import '../services/firestore_service.dart'; // Cần để gọi Stream
-
+// Màn hình tất cả giao dịch
 // Màn hình này cần nhận hàm Sửa và Xóa từ MainScreen
 class AllTransactionsScreen extends StatelessWidget {
   final Function(BuildContext, TransactionModel) onEdit;

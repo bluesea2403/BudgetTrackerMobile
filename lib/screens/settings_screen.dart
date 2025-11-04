@@ -6,7 +6,7 @@ import 'package:budget_tracker/screens/help_screen.dart';
 import 'category_settings_screen.dart';
 import '../services/firestore_service.dart';
 import 'edit_profile_screen.dart';
-
+// Tab Cài đặt
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -74,7 +74,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           child: ListTile(
             leading: Icon(Icons.logout_outlined, color: Colors.red[400]),
             title: Text(
-              'Đăng xuất', // <-- NÚT ĐĂNG XUẤT ĐÃ DỜI VÀO ĐÂY
+              'Đăng xuất', 
               style: TextStyle(color: Colors.red[400]),
             ),
           onTap: () {
@@ -154,7 +154,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         ),
         
-        // === 3. KHỐI PLACEHOLDER ===
+        // 3. KHỐI PLACEHOLDER phông bạt, làm màu
         Card(
           margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
           child: Column(
@@ -170,7 +170,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (newContext) { 
-                        // 3. "Tiêm" (re-provide) "chìa khóa xịn"
+                        // 3. "Tiêm" (re-provide)
                         //    cho màn hình mới (CategorySettingsScreen)
                         return Provider<FirestoreService>.value(
                           value: firestoreService,

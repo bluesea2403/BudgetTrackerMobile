@@ -5,6 +5,7 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import '../models/transaction_model.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'all_transactions_screen.dart';
+// Màn hình tổng quan
 
 // Chuyển thành STATELESSWIDGET (đơn giản hơn)
 class HomeScreen extends StatelessWidget {
@@ -28,7 +29,7 @@ class HomeScreen extends StatelessWidget {
     final statusBarHeight = MediaQuery.of(context).padding.top;
     final appBarHeight = kToolbarHeight;
 
-    // CẤU TRÚC ĐÚNG: DÙNG COLUMN (Không phải Stack)
+    // DÙNG COLUMN
     return Column(
       children: [
         // === KHỐI 1: HEADER (NỀN + NỘI DUNG) ===
@@ -37,8 +38,8 @@ class HomeScreen extends StatelessWidget {
           Column(
             children: [
               SizedBox(height: statusBarHeight + appBarHeight),
-              _buildStatsChart(transactions), //BIỂU ĐỒ
-              _buildBalanceSummary(transactions), //SỐ DƯ
+              _buildStatsChart(transactions), // Biểu đồ cột 7 ngày
+              _buildBalanceSummary(transactions), // Số dư trên biểu đồ
             ],
           ),
         ),
@@ -330,6 +331,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
+    // Danh sách giao dịch
   Widget _buildTransactionItem(BuildContext context, TransactionModel tx,
       VoidCallback onDelete, VoidCallback onEdit) {
     

@@ -5,7 +5,7 @@ import 'main_screen.dart';
 import 'auth_screen.dart';
 import 'package:provider/provider.dart';
 import '../services/firestore_service.dart';
-
+// Gác cổng đăng nhập
 class AuthWrapper extends StatelessWidget {
   const AuthWrapper({super.key});
 

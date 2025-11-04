@@ -1,5 +1,6 @@
 // lib/models/transaction_model.dart
-
+// Giao dịch
+// Giao dịch gần đây
 import 'package:cloud_firestore/cloud_firestore.dart'; // Import Firestore để dùng Timestamp
 
 class TransactionModel {

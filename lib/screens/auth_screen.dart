@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:lottie/lottie.dart';
-
+// Màn hình xác thực (Đăng nhập/Đăng ký)
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
 

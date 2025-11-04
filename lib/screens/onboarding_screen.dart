@@ -1,5 +1,5 @@
 // lib/screens/onboarding_screen.dart
-
+// Màn hình giới thiệu các slide chào mừng chỉ hiện 1 lần khi cài app
 import 'package:flutter/material.dart';
 import 'package:introduction_screen/introduction_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
